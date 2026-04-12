@@ -19,7 +19,7 @@ test('simple query interface', async function () {
     })
     query.once('row', function (row) {
       test('returned right columns', function () {
-        assert.deepStrictEqual(row, { name: row.name })
+        assert.deepStrictEqual(Object.keys(row), ['name'])
       })
     })
 

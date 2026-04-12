@@ -61,7 +61,7 @@ class Result {
   }
 
   parseRow(rowData) {
-    const row = { ...this._prebuiltEmptyResultObject }
+    const row = Object.assign(Object.create(null), this._prebuiltEmptyResultObject)
     for (let i = 0, len = rowData.length; i < len; i++) {
       const rawValue = rowData[i]
       const field = this.fields[i].name
@@ -89,7 +89,7 @@ class Result {
       this._parsers = new Array(fieldDescriptions.length)
     }
 
-    const row = {}
+    const row = Object.create(null)
 
     for (let i = 0; i < fieldDescriptions.length; i++) {
       const desc = fieldDescriptions[i]
@@ -102,7 +102,7 @@ class Result {
       }
     }
 
-    this._prebuiltEmptyResultObject = { ...row }
+    this._prebuiltEmptyResultObject = Object.assign(Object.create(null), row)
   }
 }
 
